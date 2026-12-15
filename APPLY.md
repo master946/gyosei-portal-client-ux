@@ -12,23 +12,13 @@
 
 ## 当て方（Cloud Shell・Origin）
 
+デプロイはしない。確認は、見本案件のリンクで番号入力 → 書類一覧 →（契約があれば）契約画面。
+
 ```bash
-cd ~/gyosei-portal
-git fetch origin
-git checkout cursor/contract-issuance-016f
-# このフォルダの src/ 以下を、リポジトリの同じパスへ上書き
-# 例: scp / ローカルからコピーしたあと
-git status
-git add src/app/page.tsx src/components/login-form.tsx src/components/client-frame.tsx \
-  src/components/client-nav.tsx src/components/portal-body.tsx src/components/document-board.tsx \
-  src/components/contract-consent.tsx \
-  "src/app/c/[caseId]/documents/page.tsx" \
-  "src/app/c/[caseId]/contracts/page.tsx"
-git commit -m "顧問先画面の文言と進み方をわかりやすくする"
-git push origin HEAD
+curl -fsSL https://raw.githubusercontent.com/master946/gyosei-portal-client-ux/cursor/client-ux-friendly-2026-12-16/cloud-shell-apply.sh | bash
 ```
 
-デプロイはしない。確認は、見本案件のリンクで番号入力 → 書類一覧 →（契約があれば）契約画面。
+`~/gyosei-portal` が無いときは、先に Origin から clone してから上を実行する。
 
 ## 変えたファイル
 
