@@ -3,14 +3,18 @@
 set -euo pipefail
 
 BASE_URL="https://raw.githubusercontent.com/master946/gyosei-portal-client-ux/cursor/client-ux-friendly-2026-12-16"
-REPO_DIR="${HOME}/gyosei-portal"
 BRANCH_SRC="cursor/contract-issuance-016f"
 BRANCH_NEW="cursor/client-ux-friendly-2026-12-16"
 
-if [[ ! -d "${REPO_DIR}/.git" ]]; then
-  echo "先に Origin の gyosei-portal を ${REPO_DIR} へ clone してください。"
+if [[ -d "${HOME}/gyosei-portal-fix/.git" ]]; then
+  REPO_DIR="${HOME}/gyosei-portal-fix"
+elif [[ -d "${HOME}/gyosei-portal/.git" ]]; then
+  REPO_DIR="${HOME}/gyosei-portal"
+else
+  echo "先に Origin の gyosei-portal を ~/gyosei-portal-fix へ clone してください。"
   exit 1
 fi
+echo "対象: ${REPO_DIR}"
 
 cd "${REPO_DIR}"
 git fetch origin
