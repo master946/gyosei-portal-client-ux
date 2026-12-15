@@ -24,8 +24,10 @@ git checkout -B "${BRANCH_NEW}"
 
 fetch_file() {
   local rel="$1"
+  local encoded
+  encoded="$(python3 -c 'import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1], safe="/"))' "${rel}")"
   mkdir -p "$(dirname "${rel}")"
-  curl -fsSL "${BASE_URL}/${rel}" -o "${rel}"
+  curl -fsSL --globoff "${BASE_URL}/${encoded}" -o "${rel}"
   echo "updated ${rel}"
 }
 
