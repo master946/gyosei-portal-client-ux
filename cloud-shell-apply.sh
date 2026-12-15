@@ -53,7 +53,7 @@ git add \
   "src/app/c/[caseId]/contracts/page.tsx"
 
 git status
-git commit -m "顧問先画面の文言と進み方をわかりやすくする"
+git -c user.email="master@office-minami.net" -c user.name="master MINAMI" commit -m "顧問先画面の文言と進み方をわかりやすくする"
 git push -u origin HEAD
 
 echo "完了: ブランチ ${BRANCH_NEW} を push しました。デプロイはしていません。"
